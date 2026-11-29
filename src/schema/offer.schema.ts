@@ -46,13 +46,13 @@ export const payload = {
         combinationId: uuid({
             message: 'Valid combination id is required'
         }),
-        offerSnapshot: offerSnapshotSchema,
+        offerSnapshot: offerSnapshotSchema.optional(),
         basePrice: number({
             message: 'Base price is required'
-        }).positive('Base price must be positive number'),
+        }).positive('Base price must be positive number').optional(),
         totalPrice: number({
         message: 'Total price is required'
-        }).positive('Total price must be positive number'),
+        }).positive('Total price must be positive number').optional(),
         discount: number({
             message: 'Discount percent is required'
         }).int('Discount must be integer')

@@ -1,18 +1,34 @@
 import { OfferStatus, Prisma } from "@prisma/client";
 import { CreateOfferInput, GetOfferInput, UpdateOfferInput } from "../schema/offer.schema.js";
 import { prisma } from "../utils/prisma.js";
+import { HvacCombination } from "../schema/combination-engine.schema.js";
+import { BuildOfferSnapshotOptions } from "../schema/offer-engine.schema.js";
+import { buildOfferSnapshotAndPricing } from "../engines/offer.engine.js";
 
 
 
-export async function createOffer(input: CreateOfferInput['body']) {
+export async function createOffer(input: CreateOfferInput['body'],
+    combination: HvacCombination,
+    options: Omit<BuildOfferSnapshotOptions, 'offerDiscountPercent'>
+) {
+
+    const offerDiscountPercent = input.discount ?? 0;
+    const { offerSnapshot, basePrice, totalPrice } = buildOfferSnapshotAndPricing(
+        combination,
+        {
+            ...options,
+            offerDiscountPercent
+        }
+    )
+
     const data: Prisma.OfferUncheckedCreateInput = {
     userId: input.userId,
     buildingAssessmentId: input.buildingAssessmentId,
     combinationId: input.combinationId,
-    offerSnapshot: input.offerSnapshot,
-    basePrice: input.basePrice,
-    totalPrice: input.totalPrice,
-    discount: input.discount,
+    offerSnapshot: offerSnapshot as unknown as Prisma.InputJsonValue,
+    basePrice,
+    totalPrice,
+    discount: offerDiscountPercent,
     status: (input.status as OfferStatus | undefined) ?? OfferStatus.ACTIVE,
     expirationDate: input.expirationDate,
   };

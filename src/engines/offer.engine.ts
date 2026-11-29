@@ -22,7 +22,7 @@ export function extractCombinationItems(combination: HvacCombination): Item[] {
 }
     function mapItemToSnapshotLine(item: Item, overrides?: OfferLineOverrides) {
 
-        const rawPrice = Number((item as Item & { price?: unknown }).price ?? 0)
+        const rawPrice = Number(item.price ?? 0)
         const unitBasePrice = roundMoney(rawPrice)
 
         const quantity = 1
@@ -35,7 +35,7 @@ export function extractCombinationItems(combination: HvacCombination): Item[] {
             itemId: item.id,
             name: item.name,
             quantity,
-            basePrice: unitBasePrice,
+            linePrice: unitBasePrice,
             discount: lineDiscount,
             totalPrice: lineTotalPrice
         }
