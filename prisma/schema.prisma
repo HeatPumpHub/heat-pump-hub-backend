@@ -50,6 +50,7 @@ roleSpecificCharacteristics Json
 status UserStatus @default(ACTIVE)
 buildingAssessments BuildingAssessment[]
 offers Offer[]
+sessions Session[]
 createdAt DateTime @default(now())
 updatedAt DateTime @updatedAt
 
@@ -145,4 +146,15 @@ model Offer {
 
   @@map("offers")
 
+}
+model Session {
+
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  valid Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("sessions")
 }
