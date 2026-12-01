@@ -153,8 +153,10 @@ model Session {
   userId String
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   valid Boolean @default(true)
+  userAgent String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@index([userId])
   @@map("sessions")
 }
