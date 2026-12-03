@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { asyncHandler } from "../utils/async-handler.js";
-import { CreateCombinationInput, DeleteCombinationInput, GetCombinationInput } from "../schema/combination.schema.js";
+import { CreateCombinationInput, DeleteCombinationInput, GetCombinationInput, UpdateCombinationInput } from "../schema/combination.schema.js";
 import { createCombination, deleteCombination, getCombinationByID, getCombinations, updateCombination } from "../service/combination.service.js";
 import { UpdateBuildingAssessmentInput } from "../schema/building-assessment.schema.js";
 
@@ -31,7 +31,7 @@ export const getCombinationByIDHandler = asyncHandler(
 
 export const updateCombinationHandler = asyncHandler(
     async(
-        req: Request<UpdateBuildingAssessmentInput['params'], {}, UpdateBuildingAssessmentInput['body']>,
+        req: Request<UpdateCombinationInput['params'], {}, UpdateCombinationInput['body']>,
         res: Response
     ) => {
         const existingCombination = await getCombinationByID({id: req.params.id})
@@ -48,7 +48,7 @@ export const deleteCombinationHandler = asyncHandler(
         req: Request<DeleteCombinationInput['params']>,
         res: Response
     ) => {
-        const existingCombination = getCombinationByID({id: req.params.id})
+        const existingCombination = await getCombinationByID({id: req.params.id})
 
         if(!existingCombination) return res.status(404).json({message: 'Combination not found'})
 
