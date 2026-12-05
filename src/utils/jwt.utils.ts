@@ -1,8 +1,8 @@
 import jwt, { JwtPayload, SignOptions } from "jsonwebtoken"
 import { AppError } from "../errors/app.error.js"
-import { JWT_ALGORITHM } from "../constants/auth.constants.js"
+import { JWT_ALGORITHM, JwtEnvKey } from "../constants/auth.constants.js"
 
-function getNormalizedKey(envName: 'JWT_PRIVATE_KEY' | 'JWT_PUBLIC_KEY'): string {
+function getNormalizedKey(envName: JwtEnvKey): string {
     const rawKey = process.env[envName]
 
     if(!rawKey) throw new AppError(`Missing required environment variable: ${envName}`, 500)
