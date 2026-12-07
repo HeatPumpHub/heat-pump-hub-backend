@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { verifyJwt } from "../utils/jwt.utils.js";
-import { nextTick } from "process";
-
+import { reIssueAccessToken } from "../service/session.service.js";
 
 function extractBearerToken(authHeader: string | undefined): string | undefined {
     if(!authHeader) return undefined
