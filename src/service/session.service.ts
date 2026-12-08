@@ -1,5 +1,5 @@
 import { Prisma } from "@prisma/client"
-import { CreateSessionInput, DeleteSessionInput } from "../schema/session.schema.js"
+import { CreateSessionInput } from "../schema/session.schema.js"
 import { prisma } from "../utils/prisma.js"
 import { signJwt, verifyJwt } from "../utils/jwt.utils.js"
 import { ACCESS_TOKEN_TTL } from "../constants/auth.constants.js"
@@ -10,14 +10,9 @@ export interface RefreshTokenPayload {
     sessionId: string
 }
 
-export async function createSession(
-    input: CreateSessionInput['body'] & { userId: string }
-) {
+export async function createSession(data: Prisma.SessionUncheckedCreateInput) {
     return prisma.session.create({
-        data: {
-            userId: input.userId,
-            userAgent: input.userAgent ?? null
-        }   
+        data   
     })
 }
 
@@ -72,4 +67,3 @@ export async function reIssueAccessToken({
 
     return accessToken
 }
-
