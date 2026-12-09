@@ -25,14 +25,9 @@ export const createSessionSchema = object({
     ...payload
 })
 
-export const getSessionSchema = object({
-    ...params
-})
-
 export const deleteSessionSchema = object({
     ...params
 })
 
 export type CreateSessionInput = z.infer<typeof createSessionSchema>
-export type GetSessionInput = z.infer<typeof getSessionSchema>
 export type DeleteSessionInput = z.infer<typeof deleteSessionSchema>

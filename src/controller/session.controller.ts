@@ -62,7 +62,7 @@ export const getSessionsHandler = asyncHandler(
     }
 )
 
-export const deleteSessionsHandler = asyncHandler(
+export const deleteSessionHandler = asyncHandler(
     async(req: Request<DeleteSessionInput['params']>, res: Response) => {
         const userId = res.locals.user?.userId
         const sessionId = req.params.id ?? res.locals.user?.sessionId

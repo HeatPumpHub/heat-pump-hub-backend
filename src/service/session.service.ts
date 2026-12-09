@@ -1,5 +1,4 @@
 import { Prisma } from "@prisma/client"
-import { CreateSessionInput } from "../schema/session.schema.js"
 import { prisma } from "../utils/prisma.js"
 import { signJwt, verifyJwt } from "../utils/jwt.utils.js"
 import { ACCESS_TOKEN_TTL } from "../constants/auth.constants.js"
