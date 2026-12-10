@@ -6,7 +6,7 @@ function extractBearerToken(authHeader: string | undefined): string | undefined 
     if(!authHeader) return undefined
 
     const match = authHeader.match(/^Bearer\s+(.+)$/i)
-    return match?.[1].trim()
+    return match?.[1].trim() || undefined
 }
 
 export async function deserializeUser(
