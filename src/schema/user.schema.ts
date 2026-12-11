@@ -35,11 +35,22 @@ const params = {
 }
 
 export const createUserSchema = object({
-    ...payload
+    body: object({
+        ...payload,
+        password: string({
+            message: 'Password is required'
+        }).min(8, 'Password must be at least 8 characters long'),
+        passwordConfirmation: string({
+            message: 'Password confirmation is required'
+        })
+    }).refine((data) => data.password === data.passwordConfirmation, {
+        message: 'Passwords do not match',
+        path: ['passwordConfirmation']
+    })
 })
 
 export const updateUserSchema = object({
-    ...payload,
+    body: object(payload),
     ...params
 })
 
