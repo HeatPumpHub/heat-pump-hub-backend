@@ -35,8 +35,7 @@ const params = {
 }
 
 export const createUserSchema = object({
-    body: object({
-        ...payload,
+    body: payload.body.extend({
         password: string({
             message: 'Password is required'
         }).min(8, 'Password must be at least 8 characters long'),

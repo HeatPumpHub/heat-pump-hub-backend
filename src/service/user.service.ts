@@ -1,10 +1,20 @@
 import { prisma } from '../utils/prisma.js';
-import { Prisma, UserStatus } from '@prisma/client';
+import { Prisma, Role, UserStatus } from '@prisma/client';
 import { CreateUserInput, UpdateUserInput } from '../schema/user.schema.js';
+import { hashPassword } from '../utils/password.utils.js';
 
 export async function createUser(input: CreateUserInput['body']) {
+
+  const {password, passwordConfirmation, role, status, ...userData} = input
+  const passwordHash = await hashPassword(password)
+
   return prisma.user.create({
-    data: input as Prisma.UserCreateInput,
+    data: {
+      ...userData,
+      role: role as Role,
+      status: status as UserStatus | undefined,
+      passwordHash
+    }
   });
 }
 
