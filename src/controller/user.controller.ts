@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from '../utils/async-handler.js';
 import { CreateUserInput, GetUserInput, UpdateUserInput,DeleteUserInput } from '../schema/user.schema.js';
-import { createUser, getUsers, getUserById, updateUser, deleteUser,} from '../service/user.service.js';
+import { createUser, getUsers, getUser, updateUser, deleteUser,} from '../service/user.service.js';
 import { toUserResponse } from '../utils/user.utils.js';
 
 export const createUserHandler = asyncHandler(
@@ -18,9 +18,9 @@ export const getUsersHandler = asyncHandler(
   }
 );
 
-export const getUserByIdHandler = asyncHandler(
+export const getUserHandler = asyncHandler(
   async (req: Request<GetUserInput['params']>, res: Response) => {
-    const user = await getUserById({ id: req.params.id });
+    const user = await getUser({ id: req.params.id });
 
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -35,7 +35,7 @@ export const updateUserHandler = asyncHandler(
         req: Request<UpdateUserInput['params'], {}, UpdateUserInput['body']>, 
         res: Response
     ) => {
-      const existingUser = await getUserById({ id: req.params.id });
+      const existingUser = await getUser({ id: req.params.id });
 
       if (!existingUser) return res.status(404).json({ message: 'User not found' });
 
@@ -49,7 +49,7 @@ export const deleteUserHandler = asyncHandler(
          req: Request<DeleteUserInput['params']>,
          res: Response
   ) => {
-    const existingUser = await getUserById({ id: req.params.id });
+    const existingUser = await getUser({ id: req.params.id });
 
     if (!existingUser) {
       return res.status(404).json({ message: 'User not found' });

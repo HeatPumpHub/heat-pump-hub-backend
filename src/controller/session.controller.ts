@@ -1,5 +1,5 @@
 import { UserStatus } from "@prisma/client";
-import { getUserById } from "../service/user.service.js";
+import { getUser } from "../service/user.service.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import { Request, Response } from "express";
 import { CreateSessionInput, DeleteSessionInput } from "../schema/session.schema.js";
@@ -12,7 +12,7 @@ import { ACCESS_TOKEN_TTL, REFRESH_TOKEN_TTL } from "../constants/auth.constants
 export const createSessionHandler = asyncHandler(
     async (req: Request<{}, {}, CreateSessionInput['body']>, res: Response) => {
         
-        const user = await getUserById({ email: req.body.email })
+        const user = await getUser({ email: req.body.email })
 
         if(!user || user.status !== UserStatus.ACTIVE) return res.status(401).json({ message: 'Invalid email or password' })
         
@@ -21,7 +21,6 @@ export const createSessionHandler = asyncHandler(
         if(!isValidPassword) return res.status(401).json({ message: 'Invalid email or password'})
 
         const session = await createSession({
-            ...req.body,
             userId: user.id,
             userAgent: req.body.userAgent ?? req.get('user-agent') ?? null
         })

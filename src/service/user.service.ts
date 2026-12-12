@@ -27,7 +27,7 @@ export async function getUsers(where?: Prisma.UserWhereInput) {
   });
 }
 
-export async function getUserById(where: Prisma.UserWhereUniqueInput) {
+export async function getUser(where: Prisma.UserWhereUniqueInput) {
   return prisma.user.findUnique({
     where,
   });
