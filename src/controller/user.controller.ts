@@ -2,18 +2,19 @@ import { Request, Response } from 'express';
 import { asyncHandler } from '../utils/async-handler.js';
 import { CreateUserInput, GetUserInput, UpdateUserInput,DeleteUserInput } from '../schema/user.schema.js';
 import { createUser, getUsers, getUserById, updateUser, deleteUser,} from '../service/user.service.js';
+import { toUserResponse } from '../utils/user.utils.js';
 
 export const createUserHandler = asyncHandler(
   async (req: Request<{}, {}, CreateUserInput['body']> , res: Response) => {
     const user = await createUser(req.body);
-    return res.status(201).json(user);
+    return res.status(201).json(toUserResponse(user));
   }
 );
 
 export const getUsersHandler = asyncHandler(
   async (req: Request, res: Response) => {
     const users = await getUsers();
-    return res.status(200).json(users);
+    return res.status(200).json(users.map(toUserResponse));
   }
 );
 
@@ -25,7 +26,7 @@ export const getUserByIdHandler = asyncHandler(
       return res.status(404).json({ message: 'User not found' });
     }
 
-    return res.status(200).json(user);
+    return res.status(200).json(toUserResponse(user));
   }
 );
 
@@ -39,7 +40,7 @@ export const updateUserHandler = asyncHandler(
       if (!existingUser) return res.status(404).json({ message: 'User not found' });
 
       const updatedUser = await updateUser({ id: req.params.id }, req.body);
-      return res.status(200).json(updatedUser);
+      return res.status(200).json(toUserResponse(updatedUser));
     }
 );
 
