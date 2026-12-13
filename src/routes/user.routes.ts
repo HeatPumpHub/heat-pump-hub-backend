@@ -1,8 +1,7 @@
 import { Router } from 'express';
 import { createUserSchema, getUserSchema, updateUserSchema, deleteUserSchema } from '../schema/user.schema.js';
 import validateResource from '../middleware/validate-resource.middleware.js';
-import { createUserHandler, deleteUserHandler, getUserByIdHandler, getUsersHandler, updateUserHandler } from '../controller/user.controller.js';
-import { getItemsHandler } from '../controller/item.controller.js';
+import { createUserHandler, deleteUserHandler, getUserHandler, getUsersHandler, updateUserHandler } from '../controller/user.controller.js';
 
 const userRouter = Router();
 
@@ -20,7 +19,7 @@ userRouter.get(
 userRouter.get(
   '/:id',
   validateResource(getUserSchema),
-  getUserByIdHandler
+  getUserHandler
 );
 
 userRouter.patch(
