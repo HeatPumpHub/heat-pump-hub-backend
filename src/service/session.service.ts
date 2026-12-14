@@ -51,9 +51,7 @@ export async function reIssueAccessToken({
         include: { user: true }
     })
 
-    if(!session || !session.valid || session.userId !== decoded.userId) return false
-
-    if(!session.user) return false
+    if(!session || !session.valid || session.userId !== decoded.userId || !session.user) return false
 
     const accessToken = signJwt(
         {
