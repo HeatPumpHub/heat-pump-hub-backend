@@ -1,6 +1,17 @@
 import { Role, UserStatus } from "@prisma/client";
 import z, { any, object, record, string } from "zod";
 
+export const clientSchema = object({
+    clientType: z.enum(['INDIVIDUAL', 'COMPANY'], {
+        message: 'Client type is required'
+    }),
+    region: string({
+        message: 'Region is required'
+    }),
+    preferredContact: z.enum(['PHONE', 'EMAIL'], {
+        message: 'Preferred contact type is required'
+    })
+})
 
 const payload = {
     body: object({
