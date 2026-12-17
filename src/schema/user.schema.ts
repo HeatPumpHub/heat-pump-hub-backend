@@ -1,17 +1,33 @@
 import { Role, UserStatus } from "@prisma/client";
-import z, { any, object, record, string, enum as zodEnum } from "zod";
+import z, { any, array, number, object, record, string } from "zod";
 import { clientTypeEnum, preferredContactEnum } from "../constants/user.constants.js";
 
-export const clientSchema = object({
-    clientType: zodEnum(clientTypeEnum, {
+export const clientCharacteristicsSchema = object({
+    clientType: z.enum(clientTypeEnum, {
         message: 'Client type is required'
     }),
     region: string({
         message: 'Region is required'
     }),
-    preferredContact: zodEnum(preferredContactEnum, {
+    preferredContact: z.enum(preferredContactEnum, {
         message: 'Preferred contact type is required'
     })
+})
+
+export const installerCharacteristicsSchema = object({
+    companyName: string({
+        message: 'Company name is required'
+    }),
+    region: string({
+        message: 'Region is required'
+    }),
+    registrationNumber: string({
+        message: 'Registration number is required'
+    }),
+    experience: number({
+        message: 'Experience is required'
+    }).int().nonnegative(),
+    certifications: array(string()).optional()
 })
 
 const payload = {
