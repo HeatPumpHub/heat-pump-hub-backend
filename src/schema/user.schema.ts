@@ -30,7 +30,8 @@ export const installerCharacteristicsSchema = object({
     certifications: array(string()).optional()
 })
 
-const payload = {
+
+const baseUserPayload = {
     body: object({
         email: string({
             message: 'Email is required'
@@ -53,6 +54,31 @@ const payload = {
         status: z.enum(Object.values(UserStatus) as [string, ...string[]]).optional()
     }),
 }
+
+const payload = {
+    body: z.discriminatedUnion('role', [
+        baseUserPayload.extend({
+            role: z.literal(Role.CLIENT),
+            roleSpecificCharacteristics: clientCharacteristicsSchema,
+            password: string({
+                message: 'Password is required'
+            }).min(8, 'Password must be at least 8 characters long'),
+            passwordConfirmation: string({
+                message: 'Password confirmation is required'
+            })
+        }),
+        baseUserPayload.extend({
+            role: z.literal(Role.INSTALLER),
+            roleSpecificCharacteristics: installerCharacteristicsSchema,
+            password: string({
+                message: 'Password is required'
+            }).min(8, 'Password must be at least 8 characters long'),
+            passwordConfirmation: string({
+                message: 'Password confirmation is required'
+            })
+        })
+    ])
+};
 
 const params = {
     params: object({
